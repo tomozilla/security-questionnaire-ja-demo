@@ -28,5 +28,5 @@ insert into public.qa_items (category, question, answer, evidence_url, checked_o
  '提供元はSOC 2 Type 2の監査を受けています。レポートとISO 27001の証明書は、Teamプラン以上でダウンロードできます。',
  'https://supabase.com/docs/guides/security/soc-2-compliance', '2026-12-11', 'ready'),
 ('第三者認証', 'データはどこに保存されますか？',
- '東京リージョン（ap-northeast-1）。プロジェクト作成時に選びました。ドキュメントでは、データはそのリージョンから出ないとされています。',
- 'https://supabase.com/docs/guides/security/soc-2-compliance', '2026-12-11', 'ready');
+ 'South Asia (Mumbai)／ap-south-1。プロジェクト作成時に選んだもので、2026-12-11 に Project Settings → General で確認しました。リージョンはあとから変えられません（移すには新しいプロジェクトへの移行が必要）。',
+ 'https://supabase.com/docs/guides/platform/migrating-within-supabase', '2026-12-11', 'ready');

@@ -28,5 +28,5 @@ insert into public.qa_items (category, question, answer, evidence_url, checked_o
  'The provider is SOC 2 Type 2 audited; the report and ISO 27001 certificate are downloadable on the Team plan and above.',
  'https://supabase.com/docs/guides/security/soc-2-compliance', '2026-12-11', 'ready'),
 ('Compliance', 'Where is the data stored?',
- 'Tokyo region (ap-northeast-1), chosen when the project was created. Data stays in that region per the provider''s documentation.',
- 'https://supabase.com/docs/guides/security/soc-2-compliance', '2026-12-11', 'ready');
+ 'South Asia (Mumbai), ap-south-1. Chosen when the project was created; checked in Project Settings > General on 2026-12-11. The region cannot be changed later (moving needs a migration to a new project).',
+ 'https://supabase.com/docs/guides/platform/migrating-within-supabase', '2026-12-11', 'ready');
