@@ -67,7 +67,7 @@ Prices from the Supabase pricing page and docs on 2026-12-11; check them again b
 |---|---|---|---|
 | Security Advisor, RLS | yes | yes | yes |
 | Daily backups | none | 7 days | 14 days |
-| Point-in-time recovery | - | add-on, about $100/month for 7 days ($0.137/hour, calculated), needs Small compute or larger | same |
+| Point-in-time recovery | - | add-on, about $100/month for 7 days ($0.137/hour, calculated), the docs disagree on whether Small compute or larger is required (Backups page: all compute sizes; shared responsibility page: at least Small) | same |
 | Leaked-password protection | no | yes | yes |
 | Org-wide MFA enforcement | no | yes | yes |
 | API & database log retention | 1 day | 7 days | 28 days |
@@ -75,7 +75,7 @@ Prices from the Supabase pricing page and docs on 2026-12-11; check them again b
 | Platform audit logs | no | no | yes (up to 62 days) |
 | SOC 2 Type 2 report, ISO 27001 certificate, standard security questionnaire | no | no | yes |
 
-The app itself uses three tables, four functions and Auth. Opening the page makes three data API calls plus one Auth call; a save makes one or two; a check makes two. There is no polling and no Edge Function. I ran everything on a Pro project; I did not try the app on the Free plan.
+The app itself uses three tables, five functions (one is the trigger function) and Auth. Opening the page makes three data API calls plus one Auth call; a save makes one or two; a check makes two. There is no polling and no Edge Function. I ran everything on a Pro project; I did not try the app on the Free plan.
 
 ## Security notes
 
