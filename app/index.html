@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security answers notebook</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <!-- supabase-js from a CDN (pinned version) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Security answers notebook (sample)</h1>
+      <p class="sub">A drafting space for answering a client's security questionnaire. For each question, keep the answer, an evidence link and the date you checked it.</p>
+      <div id="who" hidden><span id="who-text"></span> <button id="logout" class="link">Sign out</button></div>
+    </header>
+
+    <section id="login" class="card">
+      <h2>Sign in</h2>
+      <form id="login-form">
+        <label>Email <input id="email" type="email" autocomplete="username" required></label>
+        <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <p class="hint">For demo users only (created in the dashboard). This page runs with the publishable key; who can read and who can write is decided by RLS policies in the database.</p>
+    </section>
+
+    <section id="board" hidden>
+      <div class="card" id="check-card"></div>
+      <div class="toolbar">
+        <label class="inline"><input type="checkbox" id="only-todo"> Show only items that need review</label>
+        <button id="export" class="secondary">Copy answers (for a spreadsheet)</button>
+      </div>
+      <div id="items"></div>
+      <div class="card" id="export-card" hidden>
+        <h2>Copied text</h2>
+        <p class="hint">Tab-separated. Select one cell in a spreadsheet and paste; it splits into columns.</p>
+        <textarea id="export-text" rows="8" readonly></textarea>
+      </div>
+    </section>
+
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

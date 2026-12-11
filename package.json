@@ -1,0 +1,9 @@
+{
+  "name": "security-questionnaire-demo",
+  "private": true,
+  "type": "module",
+  "description": "Collect evidence for a client's security questionnaire on a Supabase project (sample)",
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  }
+}

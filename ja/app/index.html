@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>セキュリティ回答メモ帳</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <!-- supabase-js をCDNから読み込み（バージョン固定） -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>セキュリティ回答メモ帳（サンプル）</h1>
+      <p class="sub">取引先のチェックシートに答えるための下書き置き場です。質問ごとに、回答・根拠のリンク・確認した日を残します。</p>
+      <div id="who" hidden><span id="who-text"></span> <button id="logout" class="link">ログアウト</button></div>
+    </header>
+
+    <section id="login" class="card">
+      <h2>ログイン</h2>
+      <form id="login-form">
+        <label>メールアドレス <input id="email" type="email" autocomplete="username" required></label>
+        <label>パスワード <input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">ログイン</button>
+      </form>
+      <p class="hint">デモ用ユーザー専用（ダッシュボードで作成）。このページは公開用キー（publishable key）で動き、誰が読めて誰が書けるかはデータベースのRLSポリシーで決まります。</p>
+    </section>
+
+    <section id="board" hidden>
+      <div class="card" id="check-card"></div>
+      <div class="toolbar">
+        <label class="inline"><input type="checkbox" id="only-todo"> 要確認だけ表示</label>
+        <button id="export" class="secondary">回答をコピー（表計算に貼る用）</button>
+      </div>
+      <div id="items"></div>
+      <div class="card" id="export-card" hidden>
+        <h2>コピーした内容</h2>
+        <p class="hint">タブ区切りです。表計算ソフトの1セルを選んで貼り付けると、列に分かれます。</p>
+        <textarea id="export-text" rows="8" readonly></textarea>
+      </div>
+    </section>
+
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
